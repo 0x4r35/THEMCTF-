@@ -10,19 +10,19 @@ To take it a step further and extract the similarity matrix values, I also imple
 flowchart TD
     subgraph Phase_1 ["Phase 1: Torus Factorization"]
         direction TB
-        A["Generate RSA Modulus N"] --> B["Derive Trapdoor: N-1 = k(p+q)"]
-        B --> C["Compute Attack Exponent E = (N-1)(N+e)"]
-        C --> D["Map random z onto Phi_4 torus over Z_N"]
+        A["Generate RSA Modulus N"] --> B["Derive Trapdoor:<br>N-1 = k(p+q)"]
+        B --> C["Compute Attack Exponent<br>E = (N-1)(N+e)"]
+        C --> D["Map random z onto<br>Phi_4 torus over Z_N"]
         D --> E["Calculate z^E mod N"]
-        E --> F["Extract prime factor p = gcd(z^E - 1, N)"]
+        E --> F["Extract prime factor<br>p = gcd(z^E - 1, N)"]
     end
 
     subgraph Phase_2 ["Phase 2: Dlog & Lattice Smash"]
         direction TB
-        F --> G["Factor p-1 and q-1 using ECM"]
-        G --> H["Compute Discrete Logarithms via Pollard's Rho"]
-        H --> I["Construct Lattice from Dlog Results"]
-        I --> J["Apply BKZ Reduction to recover Similarity Matrix"]
+        F --> G["Factor p-1 and q-1<br>using ECM"]
+        G --> H["Compute Discrete Logarithms<br>via Pollard's Rho"]
+        H --> I["Construct Lattice<br>from Dlog Results"]
+        I --> J["Apply BKZ Reduction<br>to recover Similarity Matrix"]
     end
 ```
 
